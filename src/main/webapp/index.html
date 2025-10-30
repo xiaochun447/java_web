@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王者提交单</title>
+    <style>
+        /* 确保视频背景覆盖整个屏幕 */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            object-fit: cover; /* 确保视频覆盖整个屏幕而不失真 */
+            object-position: center; /* 居中对齐 */
+        }
+
+        /* 表单样式 */
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景视频 -->
+<video id="bgVideo" class="background-video" autoplay loop muted playsinline>
+    <source src="kai/kai.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!-- 居中透明表单 -->
+<div class="content">
+    <h1>王者提交单</h1>
+    <form id="submissionForm" action="/submit" method="post">
+        用户名: <input type="text" name="name" placeholder="请输入用户名"><br>
+        性别:
+        <select name="gender">
+            <option value="male">男</option>
+            <option value="female">女</option>
+        </select><br>
+        本命英雄:
+        <!-- 王者英雄复选框 -->
+        <div id="heroes"></div>
+        <button type="submit">提交</button>
+    </form>
+</div>
+
+<script>
+    // 获取视频元素
+    const bgVideo = document.getElementById('bgVideo');
+
+    // 监听用户交互事件
+    document.addEventListener('click', function() {
+        bgVideo.play();
+    });
+
+    // 动态生成英雄复选框
+    const heroes = [
+        "亚瑟", "妲己", "安琪拉", "李白", "孙悟空", "鲁班七号", "后羿", "程咬金", "赵云", "花木兰",
+        "扁鹊", "庄周", "廉颇", "钟无艳", "刘备", "孙尚香", "高渐离", "白起", "张飞", "关羽",
+        "吕布", "貂蝉", "小乔", "诸葛亮", "周瑜", "黄忠", "马可波罗", "李元芳", "成吉思汗", "百里守约",
+        "干将莫邪", "不知火舞", "橘右京", "娜可露露", "鬼谷子", "苏烈", "杨戬", "太乙真人", "奕星", "明世隐"
+    ];
+
+    const heroesDiv = document.getElementById('heroes');
+    heroes.forEach(hero => {
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'hero';
+        checkbox.value = hero;
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(hero));
+        heroesDiv.appendChild(label);
+    });
+</script>
+
+</body>
+</html>

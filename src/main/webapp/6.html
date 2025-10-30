@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王者荣耀英雄选择</title>
+    <style>
+        .hero-select {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-select input {
+            width: 200px;
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        .hero-list {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            border: 1px solid #ccc;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .hero-list.show {
+            display: block;
+        }
+
+        .hero-item {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            cursor: pointer;
+        }
+
+        .hero-item img {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .hero-item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>选择你的本命英雄</h1>
+
+<div class="hero-select">
+    <input type="text" id="hero-input" list="heroes" placeholder="请选择英雄" />
+    <datalist id="heroes"></datalist>
+    <div class="hero-list" id="hero-list"></div>
+</div>
+
+<script>
+    const heroes = [
+        { name: '亚瑟', image: 'path/to/hero/yasuo.jpg' },
+        { name: '妲己', image: 'path/to/hero/dajie.jpg' },
+        // 添加更多英雄...
+    ];
+
+    const heroInput = document.getElementById('hero-input');
+    const heroList = document.getElementById('hero-list');
+
+    function updateHeroList() {
+        heroList.innerHTML = '';
+        for (const hero of heroes) {
+            const item = document.createElement('div');
+            item.className = 'hero-item';
+            item.innerHTML = `
+                <img src="${hero.image}" alt="${hero.name}">
+                <span>${hero.name}</span>
+            `;
+            item.addEventListener('click', () => {
+                heroInput.value = hero.name;
+                heroList.classList.remove('show');
+            });
+            heroList.appendChild(item);
+        }
+    }
+
+    heroInput.addEventListener('input', () => {
+        updateHeroList();
+    });
+
+    heroInput.addEventListener('focus', () => {
+        heroList.classList.add('show');
+    });
+
+    heroInput.addEventListener('blur', () => {
+        setTimeout(() => {
+            heroList.classList.remove('show');
+        }, 200);
+    });
+
+    updateHeroList();
+</script>
+
+</body>
+</html>

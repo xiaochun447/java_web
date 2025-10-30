@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王者提交单</title>
+    <style>
+        /* 清除默认边距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* 防止滚动条 */
+            font-family: 'Microsoft YaHei', sans-serif;
+            position: relative;
+        }
+
+        /* 背景视频样式 */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* 控制按钮容器 */
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* 内容区域：居中透明表单 */
+        .content {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 表单容器：半透明背景 */
+        #submissionForm {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(5px);
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 表单输入样式 */
+        #submissionForm input[type="text"],
+        #submissionForm select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        /* 提交按钮 */
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e65100;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景视频 -->
+<video id="bgVideo" class="background-video" preload="metadata" loop>
+    <source src="kai/kai.mp4" type="video/mp4">
+    您的浏览器不支持视频标签。
+</video>
+
+<!-- 播放与声音控制按钮 -->
+<div class="controls">
+    <button id="playPauseBtn" class="control-btn">⏸️</button>
+    <button id="muteBtn" class="control-btn">🔊</button>
+</div>
+
+<!-- 居中透明表单 -->
+<div class="content">
+    <h1>王者提交单</h1>
+    <form id="submissionForm" action="/submit" method="post">
+        用户名:
+        <input type="text" name="name" placeholder="请输入用户名" required><br>
+
+        性别:
+        <select name="gender">
+            <option value="male">男</option>
+            <option value="female">女</option>
+        </select><br>
+
+        本命英雄:
+        <!-- 王者英雄下拉选择框 -->
+        <select name="hero">
+            <option value="">--请选择英雄--</option>
+            <option value="亚瑟">亚瑟</option>
+            <option value="妲己">妲己</option>
+            <option value="安琪拉">安琪拉</option>
+            <option value="李白">李白</option>
+            <option value="孙悟空">孙悟空</option>
+            <option value="鲁班七号">鲁班七号</option>
+            <option value="后羿">后羿</option>
+            <option value="程咬金">程咬金</option>
+            <option value="赵云">赵云</option>
+            <option value="花木兰">花木兰</option>
+            <option value="扁鹊">扁鹊</option>
+            <option value="庄周">庄周</option>
+            <option value="廉颇">廉颇</option>
+            <option value="钟无艳">钟无艳</option>
+            <option value="刘备">刘备</option>
+            <option value="孙尚香">孙尚香</option>
+            <option value="高渐离">高渐离</option>
+            <option value="白起">白起</option>
+            <option value="张飞">张飞</option>
+            <option value="关羽">关羽</option>
+            <option value="吕布">吕布</option>
+            <option value="貂蝉">貂蝉</option>
+            <option value="小乔">小乔</option>
+            <option value="诸葛亮">诸葛亮</option>
+            <option value="周瑜">周瑜</option>
+            <option value="黄忠">黄忠</option>
+            <option value="马可波罗">马可波罗</option>
+            <option value="李元芳">李元芳</option>
+            <option value="成吉思汗">成吉思汗</option>
+            <option value="百里守约">百里守约</option>
+            <option value="干将莫邪">干将莫邪</option>
+            <option value="不知火舞">不知火舞</option>
+            <option value="橘右京">橘右京</option>
+            <option value="娜可露露">娜可露露</option>
+            <option value="鬼谷子">鬼谷子</option>
+            <option value="苏烈">苏烈</option>
+            <option value="杨戬">杨戬</option>
+            <option value="太乙真人">太乙真人</option>
+            <option value="奕星">奕星</option>
+            <option value="明世隐">明世隐</option>
+            <option value="女娲">女娲</option>
+            <option value="嬴政">嬴政</option>
+            <option value="狄仁杰">狄仁杰</option>
+            <option value="李信">李信</option>
+            <option value="狂铁">狂铁</option>
+            <option value="米莱狄">米莱狄</option>
+            <option value="元歌">元歌</option>
+            <option value="司马懿">司马懿</option>
+            <option value="上官婉儿">上官婉儿</option>
+            <option value="百里玄策">百里玄策</option>
+            <option value="东皇太一">东皇太一</option>
+            <option value="梦奇">梦奇</option>
+            <option value="裴擒虎">裴擒虎</option>
+            <option value="杨玉环">杨玉环</option>
+            <option value="公孙离">公孙离</option>
+            option value="伽罗">伽罗</option>
+            <option value="盾山">盾山</option>
+            <option value="沈梦溪">沈梦溪</option>
+            <option value="嫦娥">嫦娥</option>
+            <option value="猪八戒">猪八戒</option>
+            <option value="曜">曜</option>
+            <option value="蒙恬">蒙恬</option>
+            <option value="阿古朵">阿古朵</option>
+            <option value="夏洛特">夏洛特</option>
+            <option value="澜">澜</option>
+            <option value="蔡文姬">蔡文姬</option>
+            <option value="金蝉">金蝉</option>
+            <option value="戈娅">戈娅</option>
+            <option value="海月">海月</option>
+            <option value="莱西奥">莱西奥</option>
+            <option value="亚连">亚连</option>
+            <option value="桑启">桑启</option>
+            <option value="姬小满">姬小满</option>
+            <option value="敖隐">敖隐</option>
+            <option value="大司命">大司命</option>
+            <option value="少司缘">少司缘</option>
+            <option value="灵宝">灵宝</option>
+            <option value="甄姬">甄姬</option>
+            <option value="孙膑">孙膑</option>
+            <option value="钟馗">钟馗</option>
+            <option value="刘禅">刘禅</option>
+            <option value="姜子牙">姜子牙</option>
+            <option value="芈月">芈月</option>
+            <option value="哪吒">哪吒</option>
+            <option value="铠">铠</option>
+            <option value="狂铁">狂铁</option>
+            <option value="云中君">云中君</option>
+            <option value="瑶">瑶</option>
+            <option value="云缨">云缨</option>
+            <option value="莱恩">莱恩</option>
+            <option value="艾琳">艾琳</option>
+            <option value="暃">暃</option>
+            <option value="桑启">桑启</option>
+            <option value="赵怀真">赵怀真</option>
+            <option value="戈娅">戈娅</option>
+            <option value="海月">海月</option>
+            <option value="莱西奥">莱西奥</option>
+            <option value="亚连">亚连</option>
+            <option value="姬小满">姬小满</option>
+            <option value="敖隐">敖隐</option>
+            <option value="大司命">大司命</option>
+            <option value="少司缘">少司缘</option>
+        </select><br>
+
+        <button type="submit">提交</button>
+    </form>
+</div>
+
+<script>
+    const bgVideo = document.getElementById('bgVideo');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    // --- 自动尝试播放（静音） ---
+    window.onload = function () {
+        bgVideo.muted = true; // 默认静音加载
+        bgVideo.play().catch(e => console.log("自动播放失败，等待用户交互:", e));
+    };
+
+    // --- 播放/暂停控制 ---
+    playPauseBtn.addEventListener('click', () => {
+        if (bgVideo.paused) {
+            bgVideo.play();
+            playPauseBtn.textContent = '⏸️';
+        } else {
+            bgVideo.pause();
+            playPauseBtn.textContent = '▶️';
+        }
+    });
+
+    // --- 静音/取消静音控制 ---
+    muteBtn.addEventListener('click', () => {
+        if (bgVideo.muted) {
+            bgVideo.muted = false;
+            muteBtn.textContent = '🔊';
+            muteBtn.title = "点击静音";
+        } else {
+            bgVideo.muted = true;
+            muteBtn.textContent = '🔇';
+            muteBtn.title = "点击取消静音";
+        }
+    });
+
+    // --- 用户首次点击页面时尝试播放（兼容策略） ---
+    document.addEventListener('click', function () {
+        if (bgVideo.paused) {
+            bgVideo.play().catch(e => console.log("播放失败:", e));
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>

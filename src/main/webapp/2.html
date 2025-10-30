@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王者提交单</title>
+    <style>
+        /* 清除默认边距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* 防止滚动条 */
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 背景视频样式 */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 视频覆盖全屏，保持比例 */
+            z-index: -1; /* 视频在最底层 */
+        }
+
+        /* 内容区域：居中透明表单 */
+        .content {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 表单容器：半透明背景 */
+        #submissionForm {
+            background-color: rgba(0, 0, 0, 0.6); /* 黑色半透明背景 */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(5px); /* 毛玻璃效果（可选） */
+            overflow-y: auto; /* 允许垂直滚动 */
+            max-height: 80vh; /* 设置最大高度，防止表单过高 */
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 表单输入样式 */
+        #submissionForm input[type="text"],
+        #submissionForm select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        /* 复选框区域 */
+        #heroes {
+            margin: 15px 0;
+            text-align: left;
+            max-height: 400px; /* 设置最大高度，防止英雄列表过高 */
+            overflow-y: auto; /* 允许垂直滚动 */
+        }
+
+        #heroes label {
+            display: block;
+            margin: 8px 0;
+            font-size: 16px;
+            color: white;
+        }
+
+        #heroes input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        /* 提交按钮 */
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e65100;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景视频 -->
+<video id="bgVideo" class="background-video" preload="metadata" loop>
+    <source src="kai/kai.mp4" type="video/mp4">
+    您的浏览器不支持视频标签。
+</video>
+
+<!-- 居中透明表单 -->
+<div class="content">
+    <h1>王者提交单</h1>
+    <form id="submissionForm" action="/submit" method="post">
+        用户名:
+        <input type="text" name="name" placeholder="请输入用户名" required><br>
+
+        性别:
+        <select name="gender">
+            <option value="male">男</option>
+            <option value="female">女

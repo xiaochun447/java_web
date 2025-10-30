@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王者提交单</title>
+    <style>
+        /* 清除默认边距 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* 防止滚动条 */
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 背景视频样式 */
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 视频覆盖全屏，保持比例 */
+            z-index: -1; /* 视频在最底层 */
+        }
+
+        /* 内容区域：居中透明表单 */
+        .content {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 表单容器：半透明背景 */
+        #submissionForm {
+            background-color: rgba(0, 0, 0, 0.6); /* 黑色半透明背景 */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 500px;
+            backdrop-filter: blur(5px); /* 毛玻璃效果（可选） */
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 表单输入样式 */
+        #submissionForm input[type="text"],
+        #submissionForm select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        /* 复选框区域 */
+        #heroes {
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        #heroes label {
+            display: block;
+            margin: 8px 0;
+            font-size: 16px;
+            color: white;
+        }
+
+        #heroes input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        /* 提交按钮 */
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e65100;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景视频 -->
+<video id="bgVideo" class="background-video" preload="metadata" loop>
+    <source src="kai/kai.mp4" type="video/mp4">
+    您的浏览器不支持视频标签。
+</video>
+
+<!-- 居中透明表单 -->
+<div class="content">
+    <h1>王者提交单</h1>
+    <form id="submissionForm" action="/submit" method="post">
+        用户名:
+        <input type="text" name="name" placeholder="请输入用户名" required><br>
+
+        性别:
+        <select name="gender">
+            <option value="male">男</option>
+            <option value="female">女</option>
+        </select><br>
+
+        本命英雄:
+        <!-- 王者英雄复选框 -->
+        <div id="heroes"></div>
+
+        <button type="submit">提交</button>
+    </form>
+</div>
+
+<script>
+    // 获取视频元素
+    const bgVideo = document.getElementById('bgVideo');
+
+    // 页面加载后，等待用户点击任意位置再播放视频（解决自动播放限制）
+    document.addEventListener('click', function() {
+        bgVideo.play().catch(e => console.log("播放失败：", e));
+    }, { once: true }); // 只触发一次
+
+    // 动态生成英雄复选框
+    const heroes = [
+        "亚瑟", "妲己", "安琪拉", "李白", "孙悟空", "鲁班七号", "后羿", "程咬金", "赵云", "花木兰",
+        "扁鹊", "庄周", "廉颇", "钟无艳", "刘备", "孙尚香", "高渐离", "白起", "张飞", "关羽",
+        "吕布", "貂蝉", "小乔", "诸葛亮", "周瑜", "黄忠", "马可波罗", "李元芳", "成吉思汗", "百里守约",
+        "干将莫邪", "不知火舞", "橘右京", "娜可露露", "鬼谷子", "苏烈", "杨戬", "太乙真人", "奕星", "明世隐"
+    ];
+
+    const heroesDiv = document.getElementById('heroes');
+    heroes.forEach(hero => {
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.name = 'hero';
+        checkbox.value = hero;
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(hero));
+        heroesDiv.appendChild(label);
+    });
+</script>
+
+</body>
+</html>
